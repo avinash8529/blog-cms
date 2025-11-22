@@ -4,6 +4,7 @@ import service from "../services/service";
 import { toast } from "react-toastify";
 import { LoaderContext } from "../context/LoaderProvider";
 import SmallSpinner from "../component/Loader";
+import Editor from 'react-simple-wysiwyg';
 
 export default function BlogForm() {
     const navigate = useNavigate();
@@ -112,7 +113,7 @@ export default function BlogForm() {
             toast.error("Title and Category are required");
             return;
         }
-
+        debugger
         showLoader();
 
         try {
@@ -240,17 +241,17 @@ export default function BlogForm() {
                 </div>
 
                 {/* Content */}
+                {/* Content */}
                 <div>
                     <label className="block mb-2 font-semibold">Content</label>
-                    <textarea
-                        name="content"
+                    <Editor
                         value={inputField.content}
+                        name="content"
                         onChange={handleInputChange}
-                        placeholder="Write full blog content..."
-                        rows={6}
-                        className="w-full border p-3 rounded"
                     />
+
                 </div>
+
 
                 {/* Thumbnail */}
                 <div>
